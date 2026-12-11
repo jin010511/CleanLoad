@@ -31,6 +31,13 @@ python -m pytest -q
 
 Everything runs on CPU in a few seconds on a laptop. No GPU, no cloud account, no external API.
 
+**No install?** `docs/index.html` is a single-file build of the dashboard with the simulation
+payload embedded — open it in any browser. If GitHub Pages is enabled on this repository
+(Settings → Pages → branch `main`, folder `/docs`), it is served at
+`https://jin010511.github.io/CleanLoad/`.
+
+Repository: <https://github.com/jin010511/CleanLoad>
+
 ---
 
 ## The waste problem we targeted
