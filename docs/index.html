@@ -330,8 +330,6 @@ let PLAN = null;
 let showClean = true;
 let showDirty = true;
 
-init();
-
 async function init() {
   try {
     const embedded = window.__CLEANLOAD__;
@@ -607,6 +605,14 @@ function wireToggles() {
     ev.currentTarget.dataset.on = showDirty ? '1' : '0';
     drawMap();
   });
+}
+
+// Boot last: everything init() touches (the map viewport W, drawMap, wireToggles)
+// is declared above, so the page never runs into a temporal dead zone.
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
 }
 
 </script>
