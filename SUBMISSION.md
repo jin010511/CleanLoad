@@ -23,7 +23,7 @@ separates clean and risky loads, and cuts rejected loads by 69% while saving a q
 
 ## Links
 
-- Repository: `https://github.com/jin010511/cleanload` (public, MIT)
+- Repository: `https://github.com/jin010511/CleanLoad` (public, MIT)
 - Video: _(paste YouTube/Vimeo link after recording — see `docs/DEMO.md`)_
 - Try it out: `pip install -r requirements.txt && python -m cleanload.cli serve`
 
