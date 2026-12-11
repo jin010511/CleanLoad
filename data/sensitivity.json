@@ -1,26 +1,26 @@
 {
   "0.7": {
-    "km_pct": 0.0,
-    "hours_pct": -23.4,
-    "recycled_t_pct": 0.7,
-    "rejected_t_pct": -82.2,
-    "cost_pct": -7.0,
-    "co2_pct": -4.0
+    "km": -1.7,
+    "hours": -24.24,
+    "recycled_t": 2.3,
+    "rejected_t": -77.51,
+    "cost": -11.86,
+    "co2": -9.9
   },
   "0.8": {
-    "km_pct": -2.1,
-    "hours_pct": -23.8,
-    "recycled_t_pct": 3.0,
-    "rejected_t_pct": -80.6,
-    "cost_pct": -11.4,
-    "co2_pct": -9.4
+    "km": -5.52,
+    "hours": -25.29,
+    "recycled_t": 3.0,
+    "rejected_t": -68.13,
+    "cost": -13.06,
+    "co2": -10.97
   },
   "0.9": {
-    "km_pct": -10.3,
-    "hours_pct": -27.2,
-    "recycled_t_pct": -1.5,
-    "rejected_t_pct": -37.5,
-    "cost_pct": -4.6,
-    "co2_pct": 0.5
+    "km": -9.62,
+    "hours": -26.7,
+    "recycled_t": -0.34,
+    "rejected_t": -35.64,
+    "cost": -7.14,
+    "co2": -2.87
   }
 }

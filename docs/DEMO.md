@@ -15,7 +15,7 @@ Open the dashboard full screen, zoom to 100%, hide the bookmarks bar.
 | Time | On screen | Say (or subtitle) |
 |---|---|---|
 | 0:00–0:15 | Title slide: **CleanLoad** — "One contaminated bin sends a whole truck to landfill." | "In recycling, one bad bin can sink a whole load. This is CleanLoad." |
-| 0:15–0:40 | Dashboard hero, scroll slowly through the four KPI cards | "We ran 12 weeks of a 240-stop district against today's fixed weekly round. Same trucks, same roads. Loads rejected: down 81 percent. Recyclables actually recycled: up 19 tonnes. Driver hours: down 24 percent." |
+| 0:15–0:40 | Dashboard hero, scroll slowly through the four KPI cards | "We ran 12 weeks of a 240-stop district against today's fixed weekly round. Same trucks, same roads. Loads rejected: down 69 percent. Recyclables actually recycled: up 20 tonnes. Driver hours: down 25 percent. Cost: down 13 percent." |
 | 0:40–1:15 | "This morning's plan" — point at the map, hover the clean (green) and pre-sort (amber) routes, click a red stop | "Every morning the planner asks two questions per stop: how full is it, and will it arrive contaminated? This market has been contaminated at the last three audits, so its load does not travel with clean recyclables. It goes to a pre-sort line instead of sinking a clean truck." |
 | 1:15–1:40 | Click a stop → the "why" panel (named contributions) | "Every score explains itself. This stop is at 96 percent because it is a market and its last audit was 58 percent contamination. A district officer can argue with that — which matters, because they have to defend the plan." |
 | 1:40–2:05 | Audit queue section | "The same model ranks the stops worth visiting. Eight visits cover most of the district's contamination. That is the intervention a city can actually staff." |
@@ -50,9 +50,9 @@ Open the dashboard full screen, zoom to 100%, hide the bookmarks bar.
 > discrete-event simulation with the same road model for both strategies, and a Flask +
 > canvas dashboard with no build step. 27 tests.
 >
-> **What we measured.** Over 12 weeks in a 240-stop district: rejected loads 39 → 9, rejected
-> tonnage −80.6%, recyclables recycled +19.4 t, recycling rate 71.7% → 74.3%, driver hours
-> −23.8%, cost −11.4%, CO₂ −9.4%.
+> **What we measured.** Over 12 weeks in a 240-stop district, averaged over ten independent runs:
+> rejected loads ~42 → ~14, rejected tonnage −69.0%, recyclables recycled +19.7 t, recycling rate
+> 71.3% → 74.3%, driver hours −25.2%, cost −13.2%, CO₂ −11.2%.
 >
 > **What's next.** Replace the synthetic district with a real collection log in a 12-week
 > shadow-mode pilot, then split loads. Add photo-based audit capture.

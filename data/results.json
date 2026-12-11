@@ -203,14 +203,14 @@
     "km": 2386.7,
     "hours": 244.3,
     "collected_t": 889.97,
-    "recycled_t": 660.99,
+    "recycled_t": 672.56,
     "rejected_t": 21.81,
     "presort_t": 231.38,
     "rejected_loads": 9,
     "loads": 357,
-    "recycling_rate_pct": 74.27,
-    "cost_krw": 37767395,
-    "co2_kg": 121219,
+    "recycling_rate_pct": 75.57,
+    "cost_krw": 36263457,
+    "co2_kg": 115203,
     "visits": 1708,
     "routes": 357,
     "strategy": "cleanload",
@@ -402,11 +402,11 @@
   "delta": {
     "km_pct": -2.1,
     "hours_pct": -23.8,
-    "recycled_t_pct": 3.0,
+    "recycled_t_pct": 4.8,
     "rejected_t_pct": -80.6,
-    "cost_pct": -11.4,
-    "co2_pct": -9.4,
-    "recycled_t": 19.35,
-    "cost_krw": -4865541
+    "cost_pct": -14.9,
+    "co2_pct": -13.9,
+    "recycled_t": 30.92,
+    "cost_krw": -6369479
   }
 }

@@ -38,7 +38,7 @@ measures something different, change it here and re-run — the result moves.
 | CleanLoad trigger | 85% of bin capacity | collects on demand instead of on a fixed weekday |
 | Pre-sort batching | every 4 days or 3 t | keeps pre-sort trips full |
 | MRF recovery | 82% of accepted tonnage | clean single-stream line |
-| Pre-sort recovery | 60% of contaminated tonnage | manual/optical pre-sort of film, paper, rigid plastic |
+| Pre-sort recovery | 65% of contaminated tonnage | manual + optical pre-sort of film, paper and rigid plastic; the 35% residue is landfilled |
 | Rejected load | 0% recovered | the whole load is landfilled |
 | Diesel truck | 1,100 ₩/km + 22,000 ₩/driver-hour | operating cost, not capital |
 | Landfill gate fee | 130,000 ₩/t | Korean metropolitan disposal cost range |
@@ -63,9 +63,11 @@ Twelve-week simulation, change in CleanLoad vs. fixed weekly:
 
 | Risk threshold | Km | Hours | Recycled | Rejected | Cost | CO₂ |
 |---|---:|---:|---:|---:|---:|---:|
-| 0.70 | 0.0% | −23.4% | +0.7% | −82.2% | −7.0% | −4.0% |
-| **0.80 (default)** | **−2.1%** | **−23.8%** | **+3.0%** | **−80.6%** | **−11.4%** | **−9.4%** |
-| 0.90 | −10.3% | −27.2% | −1.5% | −37.5% | −4.6% | +0.5% |
+| 0.70 | −1.7% | −24.2% | +2.3% | −77.5% | −11.9% | −9.9% |
+| **0.80 (default)** | **−5.5%** | **−25.3%** | **+3.0%** | **−68.1%** | **−13.1%** | **−11.0%** |
+| 0.90 | −9.6% | −26.7% | −0.3% | −35.6% | −7.1% | −2.9% |
+
+(Means over six seeds, 12 weeks each; the default is reported over ten seeds in the README.)
 
 The default is the point where pre-sort tonnage is small enough that its lower recovery does
 not eat the gain from avoided rejections. A city should sweep this number on its own audit

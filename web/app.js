@@ -40,15 +40,16 @@ async function init() {
 
 function renderKpis(o) {
   const d = o.delta;
+  const runs = o.runs || 1;
   const cards = [
     { label: 'Recyclables recovered', value: fmt.pct(d.recycled_t_pct), cls: 'up',
-      sub: `+${d.recycled_t.toFixed(1)} t in 12 weeks vs fixed weekly collection` },
+      sub: `+${d.recycled_t.toFixed(1)} t per quarter · range ${o.spread.recycled_t.min.toFixed(1)} to ${o.spread.recycled_t.max.toFixed(1)}% over ${runs} runs` },
     { label: 'Loads rejected at the facility', value: fmt.pct(d.rejected_t_pct), cls: 'down',
-      sub: `${o.baseline.rejected_loads} → ${o.cleanload.rejected_loads} loads, ${o.baseline.rejected_t.toFixed(0)} → ${o.cleanload.rejected_t.toFixed(0)} t` },
+      sub: `${o.baseline.rejected_loads.toFixed(0)} → ${o.cleanload.rejected_loads.toFixed(0)} loads, ${o.baseline.rejected_t.toFixed(0)} → ${o.cleanload.rejected_t.toFixed(0)} t` },
     { label: 'Driver hours', value: fmt.pct(d.hours_pct), cls: 'down',
       sub: `${fmt.h(o.baseline.hours)} → ${fmt.h(o.cleanload.hours)} over the same 12 weeks` },
     { label: 'Operating cost', value: fmt.pct(d.cost_pct), cls: 'down',
-      sub: `${fmt.krw(d.cost_krw)} vs today, including landfill cost` },
+      sub: `${fmt.krw(d.cost_krw)} per quarter vs today, including landfill cost` },
   ];
   $('#kpis').innerHTML = cards.map((c) => `
     <div class="kpi">

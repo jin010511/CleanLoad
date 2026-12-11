@@ -10,7 +10,7 @@ import numpy as np
 from . import features
 from .model import RiskModel
 from .routing import PlanStop, plan_day
-from .sim import DEPOT, MRF, PRESORT, ROOT, TICKET, compare, load_data, season, simulate
+from .sim import DEPOT, MRF, PRESORT, ROOT, TICKET, compare, compare_ensemble, load_data, season, simulate
 
 RISK_CUT = 0.80
 SNAPSHOT_WEEKS = 2
@@ -18,7 +18,21 @@ SNAPSHOT_WEEKS = 2
 
 @lru_cache(maxsize=1)
 def overview() -> dict:
-    return compare()
+    """Headline numbers: mean of ten independent 12-week runs, with the spread."""
+    e = compare_ensemble(10)
+    base, clean, d = e["baseline"], e["cleanload"], e["delta"]
+    return {
+        "baseline": base, "cleanload": clean,
+        "delta": {
+            "km_pct": d["km"]["mean"], "hours_pct": d["hours"]["mean"],
+            "recycled_t_pct": d["recycled_t"]["mean"], "rejected_t_pct": d["rejected_t"]["mean"],
+            "cost_pct": d["cost"]["mean"], "co2_pct": d["co2"]["mean"],
+            "recycled_t": d["recycled_t_abs"]["mean"],
+            "cost_krw": int(clean["cost_krw"] - base["cost_krw"]),
+        },
+        "spread": d, "runs": e["runs"],
+        "positive_recycled_runs": e["positive_recycled_runs"],
+    }
 
 
 @lru_cache(maxsize=1)

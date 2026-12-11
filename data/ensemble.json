@@ -1,0 +1,74 @@
+{
+  "runs": 10,
+  "baseline": {
+    "km": 2449.44,
+    "hours": 321.14,
+    "collected_t": 896.31,
+    "recycled_t": 639.13,
+    "rejected_t": 116.88,
+    "rejected_loads": 42.2,
+    "presort_t": 0.0,
+    "cost_krw": 43193042.9,
+    "co2_kg": 135937.4,
+    "visits": 2880.0,
+    "routes": 319.5,
+    "recycling_rate_pct": 71.31
+  },
+  "cleanload": {
+    "km": 2325.58,
+    "hours": 240.26,
+    "collected_t": 886.72,
+    "recycled_t": 658.8,
+    "rejected_t": 36.12,
+    "rejected_loads": 13.9,
+    "presort_t": 227.6,
+    "cost_krw": 37473633.1,
+    "co2_kg": 120611.8,
+    "visits": 1696.7,
+    "routes": 348.6,
+    "recycling_rate_pct": 74.3
+  },
+  "delta": {
+    "recycled_t": {
+      "mean": 3.1,
+      "min": 0.68,
+      "max": 6.57
+    },
+    "rejected_t": {
+      "mean": -68.95,
+      "min": -80.57,
+      "max": -56.02
+    },
+    "hours": {
+      "mean": -25.18,
+      "min": -26.09,
+      "max": -23.75
+    },
+    "km": {
+      "mean": -5.05,
+      "min": -6.88,
+      "max": -2.08
+    },
+    "cost": {
+      "mean": -13.19,
+      "min": -17.8,
+      "max": -9.52
+    },
+    "co2": {
+      "mean": -11.19,
+      "min": -17.13,
+      "max": -6.34
+    },
+    "recycling_rate": {
+      "mean": 2.99,
+      "min": 1.47,
+      "max": 5.17
+    },
+    "recycled_t_abs": {
+      "mean": 19.67,
+      "min": 4.42,
+      "max": 40.57
+    }
+  },
+  "positive_recycled_runs": 10
+}

@@ -50,10 +50,10 @@ audit queue so the same stops stop being a problem.
 Three load-level and tonnage-level numbers, all produced by the simulation in this repository
 and all measurable in a real pilot without new hardware:
 
-1. **Loads rejected at the facility** — count and tonnage per month (today: 39 of 317 loads,
-   112 t over 12 weeks in the simulated district; CleanLoad: 9 loads, 22 t).
-2. **Recycling rate** — recycled tonnage ÷ collected tonnage (71.7% → 74.3%, +2.6 points).
-3. **Cost per collected tonne** — fuel, driver hours and landfill gate fees (₩47.9k → ₩42.4k/t).
+1. **Loads rejected at the facility** — count and tonnage per month (today: ~42 of 320 loads,
+   117 t over 12 weeks in the simulated district; CleanLoad: ~14 loads, 36 t).
+2. **Recycling rate** — recycled tonnage ÷ collected tonnage (71.3% → 74.3%, +3.0 points).
+3. **Cost per collected tonne** — fuel, driver hours and landfill gate fees (₩48.2k → ₩42.3k/t).
 
 In a field pilot the same three numbers come from the facility's own weighbridge tickets and
 rejection slips, which cities already keep. Success = fewer rejected loads at equal or lower
@@ -64,31 +64,35 @@ cost per tonne, with no increase in overflow complaints. The 12-week protocol is
 
 ## Results — 12 weeks, 240 stops, same trucks
 
+Mean of **ten independent runs** (seeds 1–10); each run is a full 12-week simulation of the same
+district. The spread across runs is in the last section of the table and in
+[`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md#sensitivity).
+
 | Metric | Fixed weekly round | CleanLoad | Change |
 |---|---:|---:|---:|
-| Stops visited | 2,880 | 1,708 | −40.7% |
-| Distance driven | 2,437.5 km | 2,386.7 km | −2.1% |
-| Driver hours | 320.4 h | 244.3 h | −23.8% |
-| Collected | 894.7 t | 890.0 t | — |
-| **Recycled** | **641.6 t** | **661.0 t** | **+3.0% (+19.4 t)** |
-| **Rejected at facility** | **112.3 t (39 loads)** | **21.8 t (9 loads)** | **−80.6%** |
-| Sent to pre-sort | 0 t | 231.4 t | — |
-| Recycling rate | 71.7% | 74.3% | +2.6 pp |
-| Cost (12 weeks) | ₩42.63M | ₩37.77M | −11.4% |
-| CO₂ (12 weeks) | 133.8 t | 121.2 t | −9.4% |
+| Stops visited | 2,880 | 1,697 | −41.1% |
+| Distance driven | 2,449.4 km | 2,325.6 km | −5.1% |
+| Driver hours | 321.1 h | 240.3 h | −25.2% |
+| Collected | 896.3 t | 886.7 t | — |
+| **Recycled** | **639.1 t** | **658.8 t** | **+3.1% (+19.7 t)** |
+| **Rejected at facility** | **116.9 t (~42 loads)** | **36.1 t (~14 loads)** | **−69.0%** |
+| Sent to pre-sort | 0 t | 227.6 t | — |
+| Recycling rate | 71.3% | 74.3% | +3.0 pp |
+| Cost (12 weeks) | ₩43.19M | ₩37.47M | −13.2% |
+| CO₂ (12 weeks) | 135.9 t | 120.6 t | −11.2% |
+| *Recycled gain, run to run* | — | +0.7% to +6.6% | 10 of 10 positive |
+| *Rejected tonnage, run to run* | — | −56% to −81% | 10 of 10 better |
 
-Why the recycling-rate gain is modest and real: CleanLoad sends 231 t to a pre-sort line that
-recovers 60% instead of 0% (a rejected clean load) — but pre-sort recovers less than a clean
-MRF load (82%), so the gains come from avoiding rejections, not from moving everything to
+Why the recycling-rate gain is modest and real: CleanLoad sends 228 t to a pre-sort line that
+recovers 65% instead of 0% (a rejected clean load) — but pre-sort recovers less than a clean
+MRF load (82%), so the gains come from avoided rejections, not from moving everything to
 pre-sort. Pushing the risk threshold too high throws that away; a sweep is in
 [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md#sensitivity).
 
-Per district per quarter that is **19 t more recyclables actually recycled and 90 t less sent
-to landfill as rejected loads**, with a fifth of the driver hours saved. The district is sized
-like a Korean pilot district (~24,000 residents); replicating it is a claim for a pilot, not a
+Per district per quarter that is **~20 t more recyclables actually recycled and ~80 t less
+turned away at the gate**, with a quarter of the driver hours saved. The district is sized like
+a Korean pilot district (~24,000 residents); replicating it is a claim for a pilot, not a
 result of this repository.
-
----
 
 ## How it works
 

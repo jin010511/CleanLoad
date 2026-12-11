@@ -26,7 +26,7 @@ TICKET = {
     "threshold_fill": 0.85,        # CleanLoad collects a stop at 75% of bin capacity
     "contamination_limit": 0.15,   # MRF rejects a load above this
     "mrf_recovery": 0.82,
-    "presort_recovery": 0.60,
+    "presort_recovery": 0.65,
     "cost_per_km_krw": 1100.0,
     "cost_per_hour_krw": 22000.0,
     "cost_per_ton_landfill_krw": 130000.0,
@@ -280,6 +280,59 @@ def compare(weeks: int | None = None) -> dict:
             "recycled_t": round(clean["recycled_t"] - base["recycled_t"], 2),
             "cost_krw": int(clean["cost_krw"] - base["cost_krw"]),
         },
+    }
+
+
+def compare_ensemble(n: int = 10, weeks: int | None = None) -> dict:
+    """Average the comparison over n independent runs and report the spread.
+
+    A single seed is a story; ten seeds are a claim. The per-run spread is what a
+    city should expect from day-to-day variation in what people throw away.
+    """
+    runs = []
+    for seed in range(1, n + 1):
+        b = simulate("baseline", weeks, seed=seed)
+        c = simulate("cleanload", weeks, seed=seed)
+        runs.append((b, c))
+
+    def mean(key, idx):
+        return sum(r[idx][key] for r in runs) / len(runs)
+
+    keys = ["km", "hours", "collected_t", "recycled_t", "rejected_t", "rejected_loads",
+            "presort_t", "cost_krw", "co2_kg", "visits", "routes"]
+    summary = {}
+    for i, name in ((0, "baseline"), (1, "cleanload")):
+        summary[name] = {k: round(mean(k, i), 2) for k in keys}
+        summary[name]["recycling_rate_pct"] = round(
+            100 * summary[name]["recycled_t"] / summary[name]["collected_t"], 2)
+
+    def pct_series(key, base_key=None):
+        out = []
+        for b, c in runs:
+            base = b[base_key or key]
+            out.append(100 * (c[key] - base) / base if base else 0.0)
+        return out
+
+    series = {
+        "recycled_t": pct_series("recycled_t"),
+        "rejected_t": pct_series("rejected_t"),
+        "hours": pct_series("hours"),
+        "km": pct_series("km"),
+        "cost": pct_series("cost_krw"),
+        "co2": pct_series("co2_kg"),
+        "recycling_rate": [c["recycling_rate_pct"] - b["recycling_rate_pct"] for b, c in runs],
+        "recycled_t_abs": [c["recycled_t"] - b["recycled_t"] for b, c in runs],
+    }
+    delta = {}
+    for k, vals in series.items():
+        delta[k] = {"mean": round(sum(vals) / len(vals), 2),
+                    "min": round(min(vals), 2), "max": round(max(vals), 2)}
+    return {
+        "runs": n,
+        "baseline": summary["baseline"],
+        "cleanload": summary["cleanload"],
+        "delta": delta,
+        "positive_recycled_runs": sum(1 for v in series["recycled_t_abs"] if v > 0),
     }
 
 
