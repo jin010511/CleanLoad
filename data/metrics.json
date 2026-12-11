@@ -1,0 +1,11 @@
+{
+  "train_rows": 1872,
+  "test_rows": 624,
+  "positive_rate": 0.3574,
+  "auc": 0.8366,
+  "precision_at_10pct": 0.9839,
+  "brier": 0.1545,
+  "log_loss": 0.4743,
+  "threshold": 0.15,
+  "train_until_week": 39
+}

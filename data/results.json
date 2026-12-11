@@ -1,0 +1,412 @@
+{
+  "baseline": {
+    "km": 2437.5,
+    "hours": 320.4,
+    "collected_t": 894.74,
+    "recycled_t": 641.64,
+    "rejected_t": 112.25,
+    "presort_t": 0.0,
+    "rejected_loads": 39,
+    "loads": 317,
+    "recycling_rate_pct": 71.71,
+    "cost_krw": 42632936,
+    "co2_kg": 133802,
+    "visits": 2880,
+    "routes": 317,
+    "strategy": "baseline",
+    "weeks": 12,
+    "overflowed_stops": 0,
+    "audit_priority": [
+      {
+        "stop_id": "S206",
+        "name": "들꽃시장 6",
+        "type": "market",
+        "risk": 0.988,
+        "explain": [
+          {
+            "feature": "weeks_since_audit",
+            "contribution": 1.8173,
+            "value": 1.0
+          },
+          {
+            "feature": "hist_mean",
+            "contribution": 1.5084,
+            "value": 0.5871
+          }
+        ]
+      },
+      {
+        "stop_id": "S158",
+        "name": "푸른길상가 38",
+        "type": "commercial",
+        "risk": 0.984,
+        "explain": [
+          {
+            "feature": "weeks_since_audit",
+            "contribution": 1.8173,
+            "value": 1.0
+          },
+          {
+            "feature": "hist_mean",
+            "contribution": 1.4615,
+            "value": 0.5733
+          }
+        ]
+      },
+      {
+        "stop_id": "S174",
+        "name": "중앙상가 54",
+        "type": "commercial",
+        "risk": 0.983,
+        "explain": [
+          {
+            "feature": "weeks_since_audit",
+            "contribution": 1.8173,
+            "value": 1.0
+          },
+          {
+            "feature": "hist_last",
+            "contribution": 1.6856,
+            "value": 0.6538
+          }
+        ]
+      },
+      {
+        "stop_id": "S176",
+        "name": "나루터상점 56",
+        "type": "commercial",
+        "risk": 0.978,
+        "explain": [
+          {
+            "feature": "weeks_since_audit",
+            "contribution": 1.8173,
+            "value": 1.0
+          },
+          {
+            "feature": "hist_mean",
+            "contribution": 1.4208,
+            "value": 0.5613
+          }
+        ]
+      },
+      {
+        "stop_id": "S123",
+        "name": "푸른길상가 3",
+        "type": "commercial",
+        "risk": 0.965,
+        "explain": [
+          {
+            "feature": "weeks_since_audit",
+            "contribution": 1.8173,
+            "value": 1.0
+          },
+          {
+            "feature": "hist_last",
+            "contribution": 1.1121,
+            "value": 0.4798
+          }
+        ]
+      },
+      {
+        "stop_id": "S141",
+        "name": "나루터상점 21",
+        "type": "commercial",
+        "risk": 0.961,
+        "explain": [
+          {
+            "feature": "weeks_since_audit",
+            "contribution": 1.8173,
+            "value": 1.0
+          },
+          {
+            "feature": "hist_mean",
+            "contribution": 1.1296,
+            "value": 0.4756
+          }
+        ]
+      },
+      {
+        "stop_id": "S139",
+        "name": "푸른길상가 19",
+        "type": "commercial",
+        "risk": 0.956,
+        "explain": [
+          {
+            "feature": "weeks_since_audit",
+            "contribution": 1.8173,
+            "value": 1.0
+          },
+          {
+            "feature": "hist_last",
+            "contribution": 0.7143,
+            "value": 0.3591
+          }
+        ]
+      },
+      {
+        "stop_id": "S114",
+        "name": "해든마을 114",
+        "type": "apartment",
+        "risk": 0.955,
+        "explain": [
+          {
+            "feature": "weeks_since_audit",
+            "contribution": 1.8173,
+            "value": 1.0
+          },
+          {
+            "feature": "hist_mean",
+            "contribution": 0.8094,
+            "value": 0.3813
+          }
+        ]
+      },
+      {
+        "stop_id": "S162",
+        "name": "이음플라자 42",
+        "type": "commercial",
+        "risk": 0.943,
+        "explain": [
+          {
+            "feature": "weeks_since_audit",
+            "contribution": 1.8173,
+            "value": 1.0
+          },
+          {
+            "feature": "hist_last",
+            "contribution": 0.8989,
+            "value": 0.4151
+          }
+        ]
+      },
+      {
+        "stop_id": "S205",
+        "name": "새벽시장 5",
+        "type": "market",
+        "risk": 0.924,
+        "explain": [
+          {
+            "feature": "weeks_since_audit",
+            "contribution": 1.8173,
+            "value": 1.0
+          },
+          {
+            "feature": "hist_last",
+            "contribution": 0.9433,
+            "value": 0.4286
+          }
+        ]
+      }
+    ]
+  },
+  "cleanload": {
+    "km": 2386.7,
+    "hours": 244.3,
+    "collected_t": 889.97,
+    "recycled_t": 660.99,
+    "rejected_t": 21.81,
+    "presort_t": 231.38,
+    "rejected_loads": 9,
+    "loads": 357,
+    "recycling_rate_pct": 74.27,
+    "cost_krw": 37767395,
+    "co2_kg": 121219,
+    "visits": 1708,
+    "routes": 357,
+    "strategy": "cleanload",
+    "weeks": 12,
+    "overflowed_stops": 0,
+    "audit_priority": [
+      {
+        "stop_id": "S206",
+        "name": "들꽃시장 6",
+        "type": "market",
+        "risk": 0.997,
+        "explain": [
+          {
+            "feature": "weeks_since_audit",
+            "contribution": 2.2867,
+            "value": 0.0
+          },
+          {
+            "feature": "hist_last",
+            "contribution": 1.9712,
+            "value": 0.7404
+          }
+        ]
+      },
+      {
+        "stop_id": "S176",
+        "name": "나루터상점 56",
+        "type": "commercial",
+        "risk": 0.991,
+        "explain": [
+          {
+            "feature": "weeks_since_audit",
+            "contribution": 2.2867,
+            "value": 0.0
+          },
+          {
+            "feature": "hist_last",
+            "contribution": 1.6385,
+            "value": 0.6395
+          }
+        ]
+      },
+      {
+        "stop_id": "S141",
+        "name": "나루터상점 21",
+        "type": "commercial",
+        "risk": 0.985,
+        "explain": [
+          {
+            "feature": "weeks_since_audit",
+            "contribution": 2.2867,
+            "value": 0.0
+          },
+          {
+            "feature": "hist_mean",
+            "contribution": 1.3001,
+            "value": 0.5258
+          }
+        ]
+      },
+      {
+        "stop_id": "S123",
+        "name": "푸른길상가 3",
+        "type": "commercial",
+        "risk": 0.984,
+        "explain": [
+          {
+            "feature": "weeks_since_audit",
+            "contribution": 2.2867,
+            "value": 0.0
+          },
+          {
+            "feature": "hist_last",
+            "contribution": 1.3064,
+            "value": 0.5388
+          }
+        ]
+      },
+      {
+        "stop_id": "S158",
+        "name": "푸른길상가 38",
+        "type": "commercial",
+        "risk": 0.984,
+        "explain": [
+          {
+            "feature": "hist_last",
+            "contribution": 1.7073,
+            "value": 0.6604
+          },
+          {
+            "feature": "hist_mean",
+            "contribution": 1.6325,
+            "value": 0.6236
+          }
+        ]
+      },
+      {
+        "stop_id": "S174",
+        "name": "중앙상가 54",
+        "type": "commercial",
+        "risk": 0.978,
+        "explain": [
+          {
+            "feature": "weeks_since_audit",
+            "contribution": 1.8173,
+            "value": 1.0
+          },
+          {
+            "feature": "hist_mean",
+            "contribution": 1.2228,
+            "value": 0.503
+          }
+        ]
+      },
+      {
+        "stop_id": "S148",
+        "name": "이음플라자 28",
+        "type": "commercial",
+        "risk": 0.969,
+        "explain": [
+          {
+            "feature": "weeks_since_audit",
+            "contribution": 2.2867,
+            "value": 0.0
+          },
+          {
+            "feature": "hist_mean",
+            "contribution": 0.7858,
+            "value": 0.3743
+          }
+        ]
+      },
+      {
+        "stop_id": "S097",
+        "name": "한빛마을 97",
+        "type": "apartment",
+        "risk": 0.958,
+        "explain": [
+          {
+            "feature": "weeks_since_audit",
+            "contribution": 1.8173,
+            "value": 1.0
+          },
+          {
+            "feature": "hist_mean",
+            "contribution": 1.1454,
+            "value": 0.4802
+          }
+        ]
+      },
+      {
+        "stop_id": "S162",
+        "name": "이음플라자 42",
+        "type": "commercial",
+        "risk": 0.945,
+        "explain": [
+          {
+            "feature": "weeks_since_audit",
+            "contribution": 1.8173,
+            "value": 1.0
+          },
+          {
+            "feature": "hist_last",
+            "contribution": 0.9258,
+            "value": 0.4233
+          }
+        ]
+      },
+      {
+        "stop_id": "S139",
+        "name": "푸른길상가 19",
+        "type": "commercial",
+        "risk": 0.942,
+        "explain": [
+          {
+            "feature": "weeks_since_audit",
+            "contribution": 1.8173,
+            "value": 1.0
+          },
+          {
+            "feature": "hist_last",
+            "contribution": 0.8697,
+            "value": 0.4063
+          }
+        ]
+      }
+    ]
+  },
+  "delta": {
+    "km_pct": -2.1,
+    "hours_pct": -23.8,
+    "recycled_t_pct": 3.0,
+    "rejected_t_pct": -80.6,
+    "cost_pct": -11.4,
+    "co2_pct": -9.4,
+    "recycled_t": 19.35,
+    "cost_krw": -4865541
+  }
+}

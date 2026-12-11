@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CleanLoad — contamination-aware recycling collection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" class="mark" aria-hidden="true">
+        <path d="M6 20.5c0-6 4.4-11 10-11s10 5 10 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M16 4v6M11 7l2.4 3.6M21 7l-2.4 3.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="9" y="20" width="14" height="8" rx="2.2" fill="currentColor" opacity=".14"/>
+        <rect x="9" y="20" width="14" height="8" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M14 24h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>CleanLoad</span>
+    </a>
+    <nav class="nav">
+      <a href="#plan">Live plan</a>
+      <a href="#impact">Impact</a>
+      <a href="#audit">Audit queue</a>
+      <a href="#method">Method</a>
+    </nav>
+    <span class="track-badge">Arbiter Hacks V1 · Theme: Rethinking Waste</span>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <p class="eyebrow">Contamination-aware collection routing</p>
+    <h1>One contaminated bin can send a whole truck to landfill.<br><span>CleanLoad keeps clean recyclables clean.</span></h1>
+    <p class="lede">
+      CleanLoad forecasts which stops will arrive contaminated, routes clean and risky loads to
+      different facilities, and turns each collection into an audit the city can act on.
+      The 12-week simulation below runs on a 240-stop district with real street distances.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#plan">See this morning's plan</a>
+      <a class="btn ghost" href="#impact">Jump to the 12-week impact</a>
+    </div>
+  </section>
+
+  <section class="kpis wrap" id="kpis" aria-label="Headline results">
+    <div class="kpi skeleton">Loading simulation…</div>
+  </section>
+
+  <section class="wrap panel" id="plan">
+    <div class="panel-head">
+      <div>
+        <h2>This morning's plan</h2>
+        <p class="sub">Stops at 85% of bin capacity are due. Risky stops are pulled out of the clean route and batched to the pre-sort station.</p>
+      </div>
+      <div class="legend">
+        <span><i class="dot clean"></i>Clean load → MRF</span>
+        <span><i class="dot dirty"></i>Risky load → pre-sort</span>
+        <span><i class="dot idle"></i>Not due today</span>
+      </div>
+    </div>
+    <div class="plan-grid">
+      <div class="map-card">
+        <canvas id="map" width="960" height="700" aria-label="District map with today's collection routes"></canvas>
+        <div class="map-foot">
+          <span id="map-summary">—</span>
+          <button class="chip" id="toggle-clean" data-on="1">Clean routes</button>
+          <button class="chip" id="toggle-dirty" data-on="1">Pre-sort routes</button>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="side-block">
+          <h3>Today</h3>
+          <dl class="stats" id="day-stats"></dl>
+        </div>
+        <div class="side-block">
+          <h3>Load passport</h3>
+          <p class="hint">Each load leaves the yard with its predicted contamination and the facility it is allowed to enter.</p>
+          <ul class="routes" id="route-list"></ul>
+        </div>
+        <div class="side-block stop-card" id="stop-card" hidden>
+          <h3 id="stop-name">Stop</h3>
+          <p class="muted" id="stop-meta"></p>
+          <div class="riskbar"><span id="stop-risk-fill"></span></div>
+          <p class="risk-label"><b id="stop-risk">—</b> predicted contamination risk</p>
+          <ul class="why" id="stop-why"></ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap panel" id="impact">
+    <div class="panel-head">
+      <div>
+        <h2>12 weeks, same trucks, same district</h2>
+        <p class="sub">Both runs use identical generation, contamination behaviour, road model and fleet. Only the decisions change.</p>
+      </div>
+      <span class="pill" id="recycling-pill">—</span>
+    </div>
+
+    <div class="impact-grid">
+      <div class="table-card">
+        <table class="compare">
+          <thead><tr><th>Metric</th><th>Fixed weekly</th><th>CleanLoad</th><th>Change</th></tr></thead>
+          <tbody id="compare-body"></tbody>
+        </table>
+      </div>
+      <div class="bars-card">
+        <h3>Recyclables reaching a recycling process</h3>
+        <div class="bar-row"><span>Fixed weekly</span><div class="bar"><i id="bar-base"></i></div><b id="bar-base-v">—</b></div>
+        <div class="bar-row"><span>CleanLoad</span><div class="bar accent"><i id="bar-clean"></i></div><b id="bar-clean-v">—</b></div>
+        <h3 style="margin-top:26px">Loads rejected at the facility</h3>
+        <div class="bar-row"><span>Fixed weekly</span><div class="bar warn"><i id="bar-rej-base"></i></div><b id="bar-rej-base-v">—</b></div>
+        <div class="bar-row"><span>CleanLoad</span><div class="bar accent"><i id="bar-rej-clean"></i></div><b id="bar-rej-clean-v">—</b></div>
+        <p class="hint">Bars are scaled within each pair; exact values are in the table.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap panel" id="audit">
+    <div class="panel-head">
+      <div>
+        <h2>Where to send the auditor next</h2>
+        <p class="sub">The same risk model ranks stops. Each row shows why, in named contributions, so a district officer can argue with it.</p>
+      </div>
+      <span class="pill subtle" id="model-auc">model AUC —</span>
+    </div>
+    <div class="audit-list" id="audit-list"></div>
+  </section>
+
+  <section class="wrap panel method" id="method">
+    <h2>Method, in one screen</h2>
+    <div class="method-grid">
+      <div>
+        <h3>1 · Predict</h3>
+        <p>L2 logistic regression on 13 features a collection team already has: recent audit contamination, trend, weeks since the last look, last fill, rejected history, stop type, bin size and generation rate. Trained on weeks 1–38, tested on weeks 39–52 of the audit log (AUC <b id="method-auc">—</b>).</p>
+      </div>
+      <div>
+        <h3>2 · Separate</h3>
+        <p>Stops above 0.80 predicted risk are lifted out of clean loads and batched to a pre-sort station. Everything else stays a clean load. Two capacities, two facilities, one road model.</p>
+      </div>
+      <div>
+        <h3>3 · Prove</h3>
+        <p>Every kilogram comes from the simulation: tonnage collected, contamination per load, facility recovery rates, kilometres, driver hours, landfill cost and CO₂. Nothing in the headline numbers is hard-coded.</p>
+      </div>
+    </div>
+    <p class="hint">
+      Synthetic district: 240 stops, 2.4 × 2.0 km, Korean stop mix and naming. The generator, its parameters and
+      every operating assumption are in the repository (<code>tools/generate_data.py</code>, <code>docs/ASSUMPTIONS.md</code>).
+      Figures are a simulation, not a field trial.
+    </p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <span>CleanLoad · MIT License · 2026</span>
+    <span class="mono">Arbiter Hacks V1 — Theme Track, Rethinking Waste</span>
+  </div>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
