@@ -16,11 +16,14 @@ init();
 
 async function init() {
   try {
-    const [overview, plan, audits] = await Promise.all([
-      fetch('/api/overview').then((r) => r.json()),
-      fetch('/api/plan').then((r) => r.json()),
-      fetch('/api/audits').then((r) => r.json()),
-    ]);
+    const embedded = window.__CLEANLOAD__;
+    const [overview, plan, audits] = embedded
+      ? [embedded.overview, embedded.plan, embedded.audits]
+      : await Promise.all([
+          fetch('/api/overview').then((r) => r.json()),
+          fetch('/api/plan').then((r) => r.json()),
+          fetch('/api/audits').then((r) => r.json()),
+        ]);
     PLAN = plan;
     renderKpis(overview);
     renderCompare(overview);
