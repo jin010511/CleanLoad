@@ -35,7 +35,7 @@ handful of chronic offenders — a market with food waste in the paper bin, a co
 that treats the recycling bin as a general-waste bin — raise a truck's average contamination
 above the facility's acceptance limit, so the whole load is turned away and the city pays twice.
 **How we measure whether it worked:** (1) loads and tonnage rejected at the facility, from the
-facility's own rejection slips — simulated 39 loads / 112 t down to 9 loads / 22 t over 12
+facility's own rejection slips — simulated 42 loads / 116.9 t down to 14 loads / 36.1 t over 12
 weeks, averaged over ten independent runs; (2) recycling rate, recycled tonnage ÷ collected
 tonnage — 71.3% to 74.3%; (3) cost per collected tonne including landfill gate fees — ₩48.2k to
 ₩42.3k. In a field pilot the same three
@@ -76,7 +76,7 @@ Python and NumPy throughout, no build step on the front end.
   with seasonality and noise, per-load contamination and facility decisions, weighbridge-style
   tonnage, cost and CO₂.
 - **Dashboard** — Flask + JSON API + vanilla JS canvas map, 5 endpoints.
-- **Tests** — 27 pytest tests: every stop served exactly once, capacity never exceeded,
+- **Tests** — 34 pytest tests: every stop served exactly once, capacity never exceeded,
   determinism, model quality on held-out weeks, API contract, and an accounting identity that
   ties every kilogram back to the simulation. CI runs them on Python 3.11 and 3.12.
 

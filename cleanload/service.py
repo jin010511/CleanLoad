@@ -124,3 +124,69 @@ def sample_day() -> dict:
 
 def audit_priority(n: int = 8) -> list[dict]:
     return sorted(stops_snapshot(), key=lambda r: -r["risk"])[:n]
+
+
+# --- exports: the same plan, in the format a dispatch system or a spreadsheet takes ----
+
+ROUTE_COLUMNS = ["day", "route_id", "facility", "stop_order", "stop_id", "name", "type",
+                 "fill_kg", "risk", "route_load_kg", "route_km", "route_minutes"]
+QUEUE_COLUMNS = ["rank", "stop_id", "name", "type", "risk", "weeks_since_audit",
+                 "last_contamination", "top_reason", "second_reason"]
+
+
+def _csv(rows: list[dict], columns: list[str]) -> str:
+    import csv
+    import io
+
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=columns, extrasaction="ignore", lineterminator="\n")
+    w.writeheader()
+    for r in rows:
+        w.writerow(r)
+    return buf.getvalue()
+
+
+def route_sheet_rows(plan: dict | None = None) -> list[dict]:
+    """One row per stop served, with the route it belongs to and where that load tips."""
+    plan = plan or sample_day()
+    rows = []
+    for route in plan["routes"]:
+        for order, sid in enumerate(route["stop_ids"], start=1):
+            stop = next(s for s in plan["stops"] if s["stop_id"] == sid)
+            rows.append({
+                "day": plan["day"],
+                "route_id": route["id"],
+                "facility": "MRF" if route["clean"] else "pre-sort",
+                "stop_order": order,
+                "stop_id": sid,
+                "name": stop["name"],
+                "type": stop["type"],
+                "fill_kg": round(stop["fill_kg"], 1),
+                "risk": stop["risk"],
+                "route_load_kg": route["load_kg"],
+                "route_km": route["km"],
+                "route_minutes": route["minutes"],
+            })
+    return rows
+
+
+def route_sheet_csv(plan: dict | None = None) -> str:
+    return _csv(route_sheet_rows(plan), ROUTE_COLUMNS)
+
+
+def audit_queue_rows(n: int = 24) -> list[dict]:
+    rows = []
+    for rank, r in enumerate(audit_priority(n), start=1):
+        why = r.get("explain") or []
+        rows.append({
+            "rank": rank, "stop_id": r["stop_id"], "name": r["name"], "type": r["type"],
+            "risk": r["risk"], "weeks_since_audit": r.get("weeks_since_audit"),
+            "last_contamination": r.get("last_contamination"),
+            "top_reason": why[0]["feature"] if len(why) > 0 else "",
+            "second_reason": why[1]["feature"] if len(why) > 1 else "",
+        })
+    return rows
+
+
+def audit_queue_csv(n: int = 24) -> str:
+    return _csv(audit_queue_rows(n), QUEUE_COLUMNS)

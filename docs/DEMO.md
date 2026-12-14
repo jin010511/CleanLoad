@@ -19,7 +19,7 @@ Open the dashboard full screen, zoom to 100%, hide the bookmarks bar.
 | 0:40–1:15 | "This morning's plan" — point at the map, hover the clean (green) and pre-sort (amber) routes, click a red stop | "Every morning the planner asks two questions per stop: how full is it, and will it arrive contaminated? This market has been contaminated at the last three audits, so its load does not travel with clean recyclables. It goes to a pre-sort line instead of sinking a clean truck." |
 | 1:15–1:40 | Click a stop → the "why" panel (named contributions) | "Every score explains itself. This stop is at 96 percent because it is a market and its last audit was 58 percent contamination. A district officer can argue with that — which matters, because they have to defend the plan." |
 | 1:40–2:05 | Audit queue section | "The same model ranks the stops worth visiting. Eight visits cover most of the district's contamination. That is the intervention a city can actually staff." |
-| 2:05–2:25 | Terminal: `python -m pytest -q` → 27 passed; then `python -m cleanload.cli simulate` | "Twenty-seven tests — routing feasibility, model quality, API, and an accounting identity that ties every kilogram back to the simulation. All runs in two seconds on a laptop." |
+| 2:05–2:25 | Terminal: `python -m pytest -q` → 34 passed; then `python -m cleanload.cli simulate` | "Thirty-four tests — routing feasibility, model quality, API, and an accounting identity that ties every kilogram back to the simulation. All runs in two seconds on a laptop." |
 | 2:25–2:45 | README "Deploying it in a real district" section | "No sensors, no cameras. A district imports its existing collection log, runs in shadow mode for four weeks, then splits loads. Twelve weeks to a decision." |
 | 2:45–3:00 | Title card with repo URL | "CleanLoad. Keep clean recyclables clean — and measure it." |
 
@@ -48,7 +48,7 @@ Open the dashboard full screen, zoom to 100%, hide the bookmarks bar.
 > **How we built it.** Python and NumPy: an L2 logistic regression (13 features, AUC 0.84 on
 > strictly future weeks), a capacity-clustered CVRP with nearest-neighbour + 2-opt, a 12-week
 > discrete-event simulation with the same road model for both strategies, and a Flask +
-> canvas dashboard with no build step. 27 tests.
+> canvas dashboard with no build step.
 >
 > **What we measured.** Over 12 weeks in a 240-stop district, averaged over ten independent runs:
 > rejected loads ~42 → ~14, rejected tonnage −69.0%, recyclables recycled +19.7 t, recycling rate

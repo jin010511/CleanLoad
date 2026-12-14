@@ -60,6 +60,8 @@
         <span><i class="dot clean"></i>Clean load → MRF</span>
         <span><i class="dot dirty"></i>Risky load → pre-sort</span>
         <span><i class="dot idle"></i>Not due today</span>
+        <a class="chip link" href="/api/export/plan.csv" download="cleanload-route-sheet.csv"
+           title="Every stop with its truck, tip facility and predicted contamination — opens in Excel or a dispatch system">Route sheet CSV ↓</a>
       </div>
     </div>
     <div class="plan-grid">
@@ -128,6 +130,11 @@
       </div>
       <span class="pill subtle" id="model-auc">model AUC —</span>
     </div>
+    <p class="hint" style="margin:0 0 14px">
+      Ranked by predicted contamination. The two reasons behind each score are the model's own
+      contributions, so an officer can disagree with a specific one.
+      <a class="inline-link" href="/api/export/audit-queue.csv" download="cleanload-audit-queue.csv">Download the queue (CSV) ↓</a>
+    </p>
     <div class="audit-list" id="audit-list"></div>
   </section>
 

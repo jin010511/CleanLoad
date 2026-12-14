@@ -43,13 +43,13 @@ that CleanLoad is not the tool for that district.
 
 ## What to measure against the simulation
 
-| Simulation | Pilot equivalent |
+| Simulation (10-run mean) | Pilot equivalent |
 |---|---|
-| 112 t rejected → 22 t | rejection slips, tonnage |
-| 71.7% → 74.3% recycling rate | recycled tonnage ÷ collected tonnage |
-| −23.8% driver hours | dispatch log |
-| −11.4% cost | fuel + hours + gate fees |
-| −9.4% CO₂ | km × factor + landfilled tonnage |
+| 116.9 t rejected → 36.1 t (42 → 14 loads) | rejection slips, tonnage |
+| 71.3% → 74.3% recycling rate | recycled tonnage ÷ collected tonnage |
+| −25.2% driver hours | dispatch log |
+| −13.2% cost | fuel + hours + gate fees |
+| −11.2% CO₂ | km × factor + landfilled tonnage |
 
 A pilot that delivers half of the simulation's effect is still a good pilot: the simulation is
 a planning tool, not a promise.

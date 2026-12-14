@@ -77,6 +77,10 @@ h3 { margin: 0 0 10px; font-size: 14px; letter-spacing: .01em; text-transform: u
 #map-summary { font-size: 12.5px; color: var(--muted); margin-right: auto; }
 .chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; font-size: 12px; font-weight: 600; padding: 6px 11px; cursor: pointer; color: var(--ink); }
 .chip[data-on="0"] { opacity: .42; text-decoration: line-through; }
+.chip.link, a.chip { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; color: var(--green-dark); border-color: #cbe3d7; background: var(--green-soft); }
+.chip.link:hover, a.chip:hover { background: #d7ecdf; }
+.inline-link { color: var(--green-dark); font-weight: 600; text-decoration: none; border-bottom: 1px solid #cbe3d7; margin-left: 6px; }
+.inline-link:hover { border-color: var(--green-dark); }
 .legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
 .legend span { display: inline-flex; align-items: center; gap: 7px; }
 .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
@@ -143,6 +147,9 @@ code { font-family: "JetBrains Mono", monospace; font-size: 12px; background: #f
 
 @media (max-width: 940px) {
   .kpis { grid-template-columns: repeat(2, 1fr); }
+  /* keep the numbers legible on a phone: the table scrolls instead of shrinking */
+  table.compare { min-width: 460px; font-size: 12.5px; }
+  .compare th, .compare td { padding: 9px 8px; }
   .plan-grid, .impact-grid, .method-grid { grid-template-columns: 1fr; }
   .audit-list { grid-template-columns: 1fr; }
   .nav { display: none; }

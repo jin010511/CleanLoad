@@ -44,9 +44,26 @@ MRF = (2480.0, 2040.0)          # materials recovery facility (clean loads)
 PRESORT = (2480.0, -40.0)       # transfer station with a pre-sort line (contaminated loads)
 
 
-def load_data():
+def data_dir(base_dir: Path | None = None) -> Path:
+    """Directory holding the district's stops.csv and audits.csv.
+
+    Defaults to this repository's district. A district directory that itself contains a
+    `data/` folder (the variant layout) or holds the CSVs directly (the import layout) both work.
+    """
+    if not base_dir:
+        return ROOT / "data"
+    base = Path(base_dir)
+    return (base / "data") if (base / "data").is_dir() else base
+
+
+def model_path(base_dir: Path | None = None) -> Path:
+    return data_dir(base_dir) / "model.json"
+
+
+def load_data(base_dir: Path | None = None):
+    base = data_dir(base_dir)
     stops = []
-    for r in csv.DictReader((ROOT / "data" / "stops.csv").open(encoding="utf-8")):
+    for r in csv.DictReader((base / "stops.csv").open(encoding="utf-8")):
         stops.append({
             "stop_id": r["stop_id"], "name": r["name"], "type": r["type"],
             "zone": int(r["zone"]), "x": float(r["x"]), "y": float(r["y"]),
@@ -55,7 +72,7 @@ def load_data():
             "contam_propensity": float(r["contam_propensity"]),
         })
     audits = defaultdict(list)
-    for r in csv.DictReader((ROOT / "data" / "audits.csv").open(encoding="utf-8")):
+    for r in csv.DictReader((base / "audits.csv").open(encoding="utf-8")):
         audits[r["stop_id"]].append({
             "week": int(r["week"]), "contamination": float(r["contamination"]),
             "fill_ratio": float(r["fill_ratio"]), "rejected": int(r["rejected"]),
@@ -143,12 +160,14 @@ RISK_CUT = 0.80
 
 def simulate(strategy: str = "cleanload", weeks: int | None = None,
              seed: int | None = None, model: RiskModel | None = None,
-             capture_state: bool = False) -> dict:
+             capture_state: bool = False, base_dir: Path | None = None,
+             risk_cut: float | None = None, split: bool = True) -> dict:
     assert strategy in ("baseline", "cleanload")
+    cut = RISK_CUT if risk_cut is None else risk_cut
     weeks = weeks or TICKET["weeks"]
     rng = random.Random(TICKET["seed"] if seed is None else seed)
-    stops, audits = load_data()
-    model = model or RiskModel.load(ROOT / "data" / "model.json")
+    stops, audits = load_data(base_dir)
+    model = model or RiskModel.load(model_path(base_dir))
     by_id = {s["stop_id"]: s for s in stops}
 
     start_week = TICKET["start_week"]
@@ -215,7 +234,7 @@ def simulate(strategy: str = "cleanload", weeks: int | None = None,
         else:
             due = [s for s in stops if fill[s["stop_id"]] >= s["capacity_kg"] * TICKET["threshold_fill"]]
             for s in due:
-                if risk_of(s, day) >= RISK_CUT:
+                if split and risk_of(s, day) >= cut:
                     if s["stop_id"] not in dirty_buffer:
                         dirty_buffer.append(s["stop_id"])
                 elif s["stop_id"] not in clean_buffer:
@@ -261,9 +280,10 @@ def audit_priority(stops: list[dict], history, model: RiskModel, day: int, top: 
     return rows[:top]
 
 
-def compare(weeks: int | None = None) -> dict:
-    base = simulate("baseline", weeks)
-    clean = simulate("cleanload", weeks)
+def compare(weeks: int | None = None, base_dir: Path | None = None,
+            risk_cut: float | None = None, split: bool = True) -> dict:
+    base = simulate("baseline", weeks, base_dir=base_dir)
+    clean = simulate("cleanload", weeks, base_dir=base_dir, risk_cut=risk_cut, split=split)
 
     def pct(a, b):
         return round(100 * (b - a) / a, 1) if a else 0.0
@@ -283,7 +303,9 @@ def compare(weeks: int | None = None) -> dict:
     }
 
 
-def compare_ensemble(n: int = 10, weeks: int | None = None) -> dict:
+def compare_ensemble(n: int = 10, weeks: int | None = None,
+                     base_dir: Path | None = None, risk_cut: float | None = None,
+                     split: bool = True) -> dict:
     """Average the comparison over n independent runs and report the spread.
 
     A single seed is a story; ten seeds are a claim. The per-run spread is what a
@@ -291,8 +313,8 @@ def compare_ensemble(n: int = 10, weeks: int | None = None) -> dict:
     """
     runs = []
     for seed in range(1, n + 1):
-        b = simulate("baseline", weeks, seed=seed)
-        c = simulate("cleanload", weeks, seed=seed)
+        b = simulate("baseline", weeks, seed=seed, base_dir=base_dir)
+        c = simulate("cleanload", weeks, seed=seed, base_dir=base_dir, risk_cut=risk_cut, split=split)
         runs.append((b, c))
 
     def mean(key, idx):

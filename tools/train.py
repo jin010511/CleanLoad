@@ -25,14 +25,22 @@ THRESHOLD = 0.15
 TRAIN_UNTIL_WEEK = 39
 
 
-def load():
-    stops = {r["stop_id"]: r for r in csv.DictReader((ROOT / "data" / "stops.csv").open(encoding="utf-8"))}
+def data_dir_for(base_dir=None) -> Path:
+    if not base_dir:
+        return ROOT / "data"
+    base = Path(base_dir)
+    return (base / "data") if (base / "data").is_dir() else base
+
+
+def load(base_dir=None):
+    base = data_dir_for(base_dir)
+    stops = {r["stop_id"]: r for r in csv.DictReader((base / "stops.csv").open(encoding="utf-8"))}
     for s in stops.values():
         s["capacity_kg"] = float(s["capacity_kg"])
         s["base_rate_kg_day"] = float(s["base_rate_kg_day"])
         s["zone"] = int(s["zone"])
         s["x"], s["y"] = float(s["x"]), float(s["y"])
-    audits = list(csv.DictReader((ROOT / "data" / "audits.csv").open(encoding="utf-8")))
+    audits = list(csv.DictReader((base / "audits.csv").open(encoding="utf-8")))
     audits.sort(key=lambda r: (int(r["week"]), r["stop_id"]))
     return stops, audits
 
@@ -55,8 +63,8 @@ def dataset(stops, audits):
     return np.array(X), np.array(y), np.array(weeks)
 
 
-def main() -> None:
-    stops, audits = load()
+def main(base_dir=None) -> dict:
+    stops, audits = load(base_dir)
     X, y, weeks = dataset(stops, audits)
     tr, te = weeks <= TRAIN_UNTIL_WEEK, weeks > TRAIN_UNTIL_WEEK
     model = RiskModel().fit(X[tr], y[tr])
@@ -71,10 +79,17 @@ def main() -> None:
         "threshold": THRESHOLD,
         "train_until_week": TRAIN_UNTIL_WEEK,
     }
-    model.save(ROOT / "data" / "model.json")
-    (ROOT / "data" / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    base = data_dir_for(base_dir)
+    model.save(base / "model.json")
+    (base / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     print(json.dumps(metrics, indent=2))
+    return metrics
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    ap = argparse.ArgumentParser(description="train the risk model on a district's audit log")
+    ap.add_argument("--data-dir", default=None,
+                    help="district directory holding data/stops.csv and data/audits.csv")
+    main(ap.parse_args().data_dir)

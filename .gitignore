@@ -9,3 +9,6 @@ venv/
 
 # demo video lives outside the repo (18 MB binary)
 cleanload-demo.mp4
+
+# self-review captures (kept in the workspace, not in the product repo)
+screens/

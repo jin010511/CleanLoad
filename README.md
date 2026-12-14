@@ -11,6 +11,17 @@ Built for **Arbiter Hacks V1 — Theme Track: Rethinking Waste**.
 
 ![Today's plan](docs/plan-map.png)
 
+**The 60-second version.** A rejected load is landfilled whole, so one bad bin wastes a truck of
+good recyclables. CleanLoad scores every stop from the district's own audit history, tips
+contaminated stops at a pre-sort line instead of the MRF, and ranks the stops an auditor should
+visit next. In a 12-week simulation of a 240-stop district, run ten times: **rejected loads 42 →
+14, rejected tonnage −69%, recyclables actually recycled +19.7 t (+3.1%), driver hours −25%,
+cost −13%** — the same trucks on the same roads. It is a simulation of a synthetic district, not
+a field trial; every number is reproducible with `python -m cleanload.cli simulate`.
+**Does it hold in other districts?** It pays in proportion to how concentrated contamination is:
+−88% in a commercial downtown, not in an all-apartment new town — measured, with the gate that
+would stop it (`docs/ROBUSTNESS.md`).
+
 ---
 
 ## Run it
@@ -23,7 +34,7 @@ python -m cleanload.cli simulate   # 12-week A/B against today's practice
 python -m cleanload.cli serve      # dashboard on http://localhost:5000
 ```
 
-Tests (27, no network, ~2 s):
+Tests (34, no network, ~4 s; the demo video was recorded with 27):
 
 ```bash
 python -m pytest -q
@@ -78,7 +89,7 @@ district. The spread across runs is in the last section of the table and in
 | Metric | Fixed weekly round | CleanLoad | Change |
 |---|---:|---:|---:|
 | Stops visited | 2,880 | 1,697 | −41.1% |
-| Distance driven | 2,449.4 km | 2,325.6 km | −5.1% |
+| Distance driven | 2,449.4 km | 2,325.6 km | −5.0% |
 | Driver hours | 321.1 h | 240.3 h | −25.2% |
 | Collected | 896.3 t | 886.7 t | — |
 | **Recycled** | **639.1 t** | **658.8 t** | **+3.1% (+19.7 t)** |
@@ -118,7 +129,7 @@ result of this repository.
    p < 0.80  │  clean load                                                      risky load │ p ≥ 0.80
               ▼                                                                             ▼
      ┌─────────────────┐   2-opt routes, capacity 3 t        ┌──────────────────────────────┐
-     │  MRF (82% rec.) │◄────────────────────────────────────│ pre-sort line (60% rec.)     │
+     │  MRF (82% rec.) │◄────────────────────────────────────│ pre-sort line (65% rec.)     │
      └─────────────────┘                                     └──────────────────────────────┘
 ```
 
@@ -157,14 +168,60 @@ cleanload/
 tools/
   generate_data.py   seeded synthetic district (parameters in the file)
   train.py           time-split training, writes metrics.json
+  district_robustness.py  the same method on two other district shapes
   render_map.py      the map image in this README
 web/                 dashboard (vanilla JS + canvas, no build step)
 data/                stops, audits, model, metrics, results, sensitivity
-docs/                assumptions, pilot protocol, demo script
-tests/               27 tests: routing feasibility, model quality, API, accounting
+docs/                assumptions, robustness, deployment/data contract, pilot protocol, demo script
+tests/               34 tests: routing feasibility, model quality, API, accounting, CSV exports
 ```
 
-API: `GET /api/overview`, `GET /api/plan`, `GET /api/audits`, `GET /api/stops`, `GET /healthz`.
+API: `GET /api/overview`, `GET /api/plan`, `GET /api/audits`, `GET /api/stops`, `GET /healthz`,
+plus the two exports a dispatch system actually consumes:
+`GET /api/export/plan.csv` (one row per stop: truck, tip facility, fill, risk) and
+`GET /api/export/audit-queue.csv` (ranked stops with the reasons behind each score).
+Both are downloadable from the dashboard and carry a UTF-8 BOM so Excel opens them correctly.
+
+---
+
+## Does it generalize? Two other district shapes
+
+One district can flatter a method. `tools/district_robustness.py` rebuilds the same generator at
+two other shapes — a new-town district that is almost all apartment blocks, and an old downtown
+of commercial streets and a traditional market — retrains a fresh model on each district's own
+audit log, and reruns the same 12-week comparison (5 seeds each). Full tables, the threshold
+sweep and the no-split ablation are in [`docs/ROBUSTNESS.md`](docs/ROBUSTNESS.md).
+
+| District | Baseline recycling rate | With CleanLoad | Rejected loads | Rejected tonnage | Recyclables |
+|---|---:|---:|---:|---:|---:|
+| Mixed (headline, 10 runs) | 71.3% | 74.3% | 42 → 14 | −69.0% | **+3.1%** |
+| New town, apartment-heavy (5 runs) | 76.0% | 74.3% | 27 → 22 | −25.8% | **−3.6%** |
+| Old downtown, commercial + market (5 runs) | 53.3% | 72.4% | 100 → 13 | −87.6% | **+34.6%** |
+
+The gain tracks how *concentrated* contamination is, not how much waste a district makes. In an
+all-apartment district the bins are already clean (76% recycled), so the 19% of tonnage sent to
+the pre-sort line (65% recovery) costs more recyclables than the rejections it avoids — and
+CleanLoad's own week-8 gate would stop the pilot there. That is the honest boundary of the
+method, and it is why the operating point is swept on the district's own log rather than
+hard-coded.
+
+## Why this matters in Korea
+
+- Municipal solid waste (생활계폐기물) was **22.41 Mt in 2023**, and its recycling rate has been
+  *falling*: **62.0% (2018) → 59.0% (2023)**, of which only 47.0 points are material recycling and
+  12.0 points are energy recovery. The 2030 NDC target is 83%. — 국회예산정책처, 「순환경제
+  활성화를 위한 자원순환 정책 평가」 (2025-07-29), from 환경부·한국환경공단, 「2023 전국 폐기물
+  발생 및 처리 현황」 (2024-12-30).
+- Korean facilities already police this **at the load**, not at the bin: Incheon's 남부권 광역
+  생활자원회수센터 bans a vehicle carrying **5% or more mixed waste**, escalating from a warning
+  to a 10-day ban to vehicle deregistration (인천일보, 2019-07-15). US MRFs commonly use 10% by
+  weight (Rhode Island Resource Recovery, mixed-recycling acceptance criteria).
+- CleanLoad's simulation assumes a **15% contamination limit**, i.e. *more tolerant* than the
+  Korean rule above. A stricter real limit makes separation worth more, not less.
+- What the same relative gain would mean at national scale, if it held: **3.1% of 22.41 Mt ≈ 0.69
+  Mt a year** of recyclables that currently go to landfill with the load. That is an upper bound
+  built on the national total and our simulated relative gain — the pilot is what turns it into a
+  measurement.
 
 ---
 
@@ -195,7 +252,7 @@ fits existing dispatch software; the audit queue exports to the district's field
   contamination behaviour. The *method* is real; the *numbers* are a simulation, not a field
   trial. `tools/generate_data.py` and `docs/ASSUMPTIONS.md` expose every parameter so the
   result can be challenged.
-- **Assumptions drive the economics.** Pre-sort recovery (60%), MRF recovery (82%), landfill
+- **Assumptions drive the economics.** Pre-sort recovery (65%), MRF recovery (82%), landfill
   gate fee (₩130k/t) and CO₂ factors are documented with sources where public. They are the
   first thing a pilot should replace with measured values.
 - **Contamination behaviour is modelled, not perceived.** In production the audit input would

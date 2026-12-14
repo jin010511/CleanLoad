@@ -86,6 +86,10 @@ h3 { margin: 0 0 10px; font-size: 14px; letter-spacing: .01em; text-transform: u
 #map-summary { font-size: 12.5px; color: var(--muted); margin-right: auto; }
 .chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; font-size: 12px; font-weight: 600; padding: 6px 11px; cursor: pointer; color: var(--ink); }
 .chip[data-on="0"] { opacity: .42; text-decoration: line-through; }
+.chip.link, a.chip { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; color: var(--green-dark); border-color: #cbe3d7; background: var(--green-soft); }
+.chip.link:hover, a.chip:hover { background: #d7ecdf; }
+.inline-link { color: var(--green-dark); font-weight: 600; text-decoration: none; border-bottom: 1px solid #cbe3d7; margin-left: 6px; }
+.inline-link:hover { border-color: var(--green-dark); }
 .legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
 .legend span { display: inline-flex; align-items: center; gap: 7px; }
 .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
@@ -152,6 +156,9 @@ code { font-family: "JetBrains Mono", monospace; font-size: 12px; background: #f
 
 @media (max-width: 940px) {
   .kpis { grid-template-columns: repeat(2, 1fr); }
+  /* keep the numbers legible on a phone: the table scrolls instead of shrinking */
+  table.compare { min-width: 460px; font-size: 12.5px; }
+  .compare th, .compare td { padding: 9px 8px; }
   .plan-grid, .impact-grid, .method-grid { grid-template-columns: 1fr; }
   .audit-list { grid-template-columns: 1fr; }
   .nav { display: none; }
@@ -212,6 +219,8 @@ code { font-family: "JetBrains Mono", monospace; font-size: 12px; background: #f
         <span><i class="dot clean"></i>Clean load → MRF</span>
         <span><i class="dot dirty"></i>Risky load → pre-sort</span>
         <span><i class="dot idle"></i>Not due today</span>
+        <a class="chip link" href="data:text/csv;charset=utf-8,%EF%BB%BFday%2Croute_id%2Cfacility%2Cstop_order%2Cstop_id%2Cname%2Ctype%2Cfill_kg%2Crisk%2Croute_load_kg%2Croute_km%2Croute_minutes%0A15%2CR01%2CMRF%2C1%2CS113%2C%EC%83%88%EB%82%98%EB%A3%A8%EB%A7%88%EC%9D%84%20113%2Capartment%2C834.6%2C0.39%2C2627.6%2C6.34%2C41.1%0A15%2CR01%2CMRF%2C2%2CS232%2C%EC%9A%B0%EB%A6%AC%EB%93%A4%EC%9D%98%EC%9B%90%2012%2Cclinic%2C109.4%2C0.245%2C2627.6%2C6.34%2C41.1%0A15%2CR01%2CMRF%2C3%2CS233%2C%EC%9A%B0%EB%A6%AC%EB%93%A4%EC%9D%98%EC%9B%90%2013%2Cclinic%2C104.7%2C0.344%2C2627.6%2C6.34%2C41.1%0A15%2CR01%2CMRF%2C4%2CS111%2C%EC%83%88%EB%82%98%EB%A3%A8%EB%A7%88%EC%9D%84%20111%2Capartment%2C796.8%2C0.55%2C2627.6%2C6.34%2C41.1%0A15%2CR01%2CMRF%2C5%2CS054%2C%EA%B0%80%EB%9E%8C%EB%A7%88%EC%9D%84%2054%2Capartment%2C782.0%2C0.328%2C2627.6%2C6.34%2C41.1%0A15%2CR02%2CMRF%2C1%2CS018%2C%ED%95%9C%EB%B9%9B%EB%A7%88%EC%9D%84%2018%2Capartment%2C775.6%2C0.407%2C3473.9%2C7.61%2C48.1%0A15%2CR02%2CMRF%2C2%2CS085%2C%EA%B0%80%EB%9E%8C%EB%A7%88%EC%9D%84%2085%2Capartment%2C805.8%2C0.438%2C3473.9%2C7.61%2C48.1%0A15%2CR02%2CMRF%2C3%2CS062%2C%ED%95%9C%EB%B9%9B%EB%A7%88%EC%9D%84%2062%2Capartment%2C775.6%2C0.465%2C3473.9%2C7.61%2C48.1%0A15%2CR02%2CMRF%2C4%2CS238%2C%EB%B3%B4%EA%B1%B4%EB%B6%84%EC%86%8C%2018%2Cclinic%2C113.6%2C0.742%2C3473.9%2C7.61%2C48.1%0A15%2CR02%2CMRF%2C5%2CS171%2C%EB%82%98%EB%A3%A8%ED%84%B0%EC%83%81%EC%A0%90%2051%2Ccommercial%2C210.6%2C0.518%2C3473.9%2C7.61%2C48.1%0A15%2CR02%2CMRF%2C6%2CS017%2C%EC%83%88%EB%82%98%EB%A3%A8%EB%A7%88%EC%9D%84%2017%2Capartment%2C792.7%2C0.698%2C3473.9%2C7.61%2C48.1%0A15%2CR03%2CMRF%2C1%2CS006%2C%EB%8F%84%EB%8B%B4%EB%A7%88%EC%9D%84%206%2Capartment%2C778.2%2C0.303%2C2471.4%2C8.01%2C41.1%0A15%2CR03%2CMRF%2C2%2CS230%2C%EB%B3%B4%EA%B1%B4%EB%B6%84%EC%86%8C%2010%2Cclinic%2C108.5%2C0.376%2C2471.4%2C8.01%2C41.1%0A15%2CR03%2CMRF%2C3%2CS080%2C%ED%95%9C%EB%B9%9B%EB%A7%88%EC%9D%84%2080%2Capartment%2C810.6%2C0.327%2C2471.4%2C8.01%2C41.1%0A15%2CR03%2CMRF%2C4%2CS093%2C%ED%95%9C%EB%B9%9B%EB%A7%88%EC%9D%84%2093%2Capartment%2C774.1%2C0.361%2C2471.4%2C8.01%2C41.1%0A15%2CR04%2Cpre-sort%2C1%2CS153%2C%EC%9D%B4%EC%9D%8C%ED%94%8C%EB%9D%BC%EC%9E%90%2033%2Ccommercial%2C223.4%2C0.945%2C2055.1%2C5.71%2C35.6%0A15%2CR04%2Cpre-sort%2C2%2CS004%2C%EC%83%88%EB%82%98%EB%A3%A8%EB%A7%88%EC%9D%84%204%2Capartment%2C785.3%2C0.871%2C2055.1%2C5.71%2C35.6%0A15%2CR04%2Cpre-sort%2C3%2CS147%2C%EC%9D%B4%EC%9D%8C%ED%94%8C%EB%9D%BC%EC%9E%90%2027%2Ccommercial%2C213.5%2C0.903%2C2055.1%2C5.71%2C35.6%0A15%2CR04%2Cpre-sort%2C4%2CS114%2C%ED%95%B4%EB%93%A0%EB%A7%88%EC%9D%84%20114%2Capartment%2C832.9%2C0.955%2C2055.1%2C5.71%2C35.6%0A15%2CR05%2Cpre-sort%2C1%2CS207%2C%EC%A4%91%EC%95%99%EC%8B%9C%EC%9E%A5%207%2Cmarket%2C459.8%2C0.923%2C2600.7%2C8.64%2C54.6%0A15%2CR05%2Cpre-sort%2C2%2CS130%2C%EC%9D%B4%EC%9D%8C%ED%94%8C%EB%9D%BC%EC%9E%90%2010%2Ccommercial%2C225.4%2C0.933%2C2600.7%2C8.64%2C54.6%0A15%2CR05%2Cpre-sort%2C3%2CS098%2C%EC%83%88%EB%82%98%EB%A3%A8%EB%A7%88%EC%9D%84%2098%2Capartment%2C814.6%2C0.849%2C2600.7%2C8.64%2C54.6%0A15%2CR05%2Cpre-sort%2C4%2CS156%2C%ED%91%B8%EB%A5%B8%EA%B8%B8%EC%83%81%EA%B0%80%2036%2Ccommercial%2C209.3%2C0.868%2C2600.7%2C8.64%2C54.6%0A15%2CR05%2Cpre-sort%2C5%2CS211%2C%EC%A4%91%EC%95%99%EC%8B%9C%EC%9E%A5%2011%2Cmarket%2C455.8%2C0.843%2C2600.7%2C8.64%2C54.6%0A15%2CR05%2Cpre-sort%2C6%2CS146%2C%EC%9D%B4%EC%9D%8C%ED%94%8C%EB%9D%BC%EC%9E%90%2026%2Ccommercial%2C210.0%2C0.867%2C2600.7%2C8.64%2C54.6%0A15%2CR05%2Cpre-sort%2C7%2CS139%2C%ED%91%B8%EB%A5%B8%EA%B8%B8%EC%83%81%EA%B0%80%2019%2Ccommercial%2C225.8%2C0.976%2C2600.7%2C8.64%2C54.6%0A" download="cleanload-route-sheet.csv"
+           title="Every stop with its truck, tip facility and predicted contamination — opens in Excel or a dispatch system">Route sheet CSV ↓</a>
       </div>
     </div>
     <div class="plan-grid">
@@ -280,6 +289,11 @@ code { font-family: "JetBrains Mono", monospace; font-size: 12px; background: #f
       </div>
       <span class="pill subtle" id="model-auc">model AUC —</span>
     </div>
+    <p class="hint" style="margin:0 0 14px">
+      Ranked by predicted contamination. The two reasons behind each score are the model's own
+      contributions, so an officer can disagree with a specific one.
+      <a class="inline-link" href="data:text/csv;charset=utf-8,%EF%BB%BFrank%2Cstop_id%2Cname%2Ctype%2Crisk%2Cweeks_since_audit%2Clast_contamination%2Ctop_reason%2Csecond_reason%0A1%2CS158%2C%ED%91%B8%EB%A5%B8%EA%B8%B8%EC%83%81%EA%B0%80%2038%2Ccommercial%2C0.997%2C1.0%2C0.611%2Cweeks_since_audit%2Chist_mean%0A2%2CS141%2C%EB%82%98%EB%A3%A8%ED%84%B0%EC%83%81%EC%A0%90%2021%2Ccommercial%2C0.996%2C0.5%2C0.468%2Cweeks_since_audit%2Chist_mean%0A3%2CS206%2C%EB%93%A4%EA%BD%83%EC%8B%9C%EC%9E%A5%206%2Cmarket%2C0.995%2C2.0%2C0.685%2Chist_last%2Chist_mean%0A4%2CS176%2C%EB%82%98%EB%A3%A8%ED%84%B0%EC%83%81%EC%A0%90%2056%2Ccommercial%2C0.992%2C1.0%2C0.458%2Cweeks_since_audit%2Chist_mean%0A5%2CS174%2C%EC%A4%91%EC%95%99%EC%83%81%EA%B0%80%2054%2Ccommercial%2C0.99%2C2.0%2C0.424%2Chist_mean%2Cweeks_since_audit%0A6%2CS123%2C%ED%91%B8%EB%A5%B8%EA%B8%B8%EC%83%81%EA%B0%80%203%2Ccommercial%2C0.989%2C1.0%2C0.564%2Cweeks_since_audit%2Chist_last%0A7%2CS162%2C%EC%9D%B4%EC%9D%8C%ED%94%8C%EB%9D%BC%EC%9E%90%2042%2Ccommercial%2C0.987%2C1.0%2C0.316%2Cweeks_since_audit%2Chist_mean%0A8%2CS097%2C%ED%95%9C%EB%B9%9B%EB%A7%88%EC%9D%84%2097%2Capartment%2C0.984%2C1.0%2C0.368%2Cweeks_since_audit%2Chist_mean%0A9%2CS148%2C%EC%9D%B4%EC%9D%8C%ED%94%8C%EB%9D%BC%EC%9E%90%2028%2Ccommercial%2C0.981%2C1.0%2C0.33%2Cweeks_since_audit%2Chist_mean%0A10%2CS133%2C%EB%82%98%EB%A3%A8%ED%84%B0%EC%83%81%EC%A0%90%2013%2Ccommercial%2C0.98%2C0.5%2C0.255%2Cweeks_since_audit%2Chist_mean%0A11%2CS139%2C%ED%91%B8%EB%A5%B8%EA%B8%B8%EC%83%81%EA%B0%80%2019%2Ccommercial%2C0.977%2C2.0%2C0.389%2Cweeks_since_audit%2Chist_mean%0A12%2CS209%2C%EB%93%A4%EA%BD%83%EC%8B%9C%EC%9E%A5%209%2Cmarket%2C0.971%2C1.0%2C0.278%2Cweeks_since_audit%2Chist_mean%0A13%2CS201%2C%EB%93%A4%EA%BD%83%EC%8B%9C%EC%9E%A5%201%2Cmarket%2C0.969%2C1.0%2C0.193%2Cweeks_since_audit%2Chist_mean%0A14%2CS150%2C%ED%91%B8%EB%A5%B8%EA%B8%B8%EC%83%81%EA%B0%80%2030%2Ccommercial%2C0.965%2C1.0%2C0.28%2Cweeks_since_audit%2Chist_mean%0A15%2CS041%2C%EC%83%88%EB%82%98%EB%A3%A8%EB%A7%88%EC%9D%84%2041%2Capartment%2C0.96%2C1.0%2C0.321%2Cweeks_since_audit%2Chist_mean%0A16%2CS114%2C%ED%95%B4%EB%93%A0%EB%A7%88%EC%9D%84%20114%2Capartment%2C0.958%2C2.0%2C0.267%2Cweeks_since_audit%2Chist_mean%0A17%2CS219%2C%EC%83%88%EB%B2%BD%EC%8B%9C%EC%9E%A5%2019%2Cmarket%2C0.956%2C2.0%2C0.251%2Cweeks_since_audit%2Chist_mean%0A18%2CS140%2C%EB%82%98%EB%A3%A8%ED%84%B0%EC%83%81%EC%A0%90%2020%2Ccommercial%2C0.953%2C1.0%2C0.298%2Cweeks_since_audit%2Chist_last%0A19%2CS153%2C%EC%9D%B4%EC%9D%8C%ED%94%8C%EB%9D%BC%EC%9E%90%2033%2Ccommercial%2C0.948%2C1.0%2C0.2%2Cweeks_since_audit%2Crejected_rate%0A20%2CS205%2C%EC%83%88%EB%B2%BD%EC%8B%9C%EC%9E%A5%205%2Cmarket%2C0.948%2C2.0%2C0.4%2Cweeks_since_audit%2Chist_last%0A21%2CS130%2C%EC%9D%B4%EC%9D%8C%ED%94%8C%EB%9D%BC%EC%9E%90%2010%2Ccommercial%2C0.937%2C1.0%2C0.077%2Cweeks_since_audit%2Chist_mean%0A22%2CS129%2C%EC%A4%91%EC%95%99%EC%83%81%EA%B0%80%209%2Ccommercial%2C0.934%2C1.0%2C0.279%2Cweeks_since_audit%2Chist_last%0A23%2CS125%2C%EC%A4%91%EC%95%99%EC%83%81%EA%B0%80%205%2Ccommercial%2C0.932%2C1.0%2C0.243%2Cweeks_since_audit%2Crejected_rate%0A24%2CS134%2C%EC%9D%B4%EC%9D%8C%ED%94%8C%EB%9D%BC%EC%9E%90%2014%2Ccommercial%2C0.93%2C1.0%2C0.211%2Cweeks_since_audit%2Chist_mean%0A" download="cleanload-audit-queue.csv">Download the queue (CSV) ↓</a>
+    </p>
     <div class="audit-list" id="audit-list"></div>
   </section>
 
@@ -329,6 +343,8 @@ const fmt = {
 let PLAN = null;
 let showClean = true;
 let showDirty = true;
+
+init();
 
 async function init() {
   try {
@@ -605,14 +621,6 @@ function wireToggles() {
     ev.currentTarget.dataset.on = showDirty ? '1' : '0';
     drawMap();
   });
-}
-
-// Boot last: everything init() touches (the map viewport W, drawMap, wireToggles)
-// is declared above, so the page never runs into a temporal dead zone.
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init);
-} else {
-  init();
 }
 
 </script>

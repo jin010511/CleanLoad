@@ -11,11 +11,17 @@ sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 
 import json
 from pathlib import Path
+from urllib.parse import quote
 
 from cleanload import service
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
+
+
+def _data_uri(csv_text: str) -> str:
+    """Inline the export so the download button also works with no server behind the page."""
+    return "data:text/csv;charset=utf-8," + quote("\ufeff" + csv_text, safe="")
 
 
 def main() -> None:
@@ -33,6 +39,11 @@ def main() -> None:
                         f"<style>\n{css}\n</style>")
     html = html.replace('<script src="/static/app.js"></script>',
                         f"<script>window.__CLEANLOAD__ = {payload};</script>\n<script>\n{js}\n</script>")
+    # exports: the live app serves these from /api; the static build carries them inline
+    html = html.replace('href="/api/export/plan.csv"',
+                        f'href="{_data_uri(service.route_sheet_csv(plan))}"')
+    html = html.replace('href="/api/export/audit-queue.csv"',
+                        f'href="{_data_uri(service.audit_queue_csv(24))}"')
     out = ROOT / "docs" / "index.html"
     out.write_text(html, encoding="utf-8")
     print(f"wrote {out} ({out.stat().st_size / 1024:.0f} KB)")

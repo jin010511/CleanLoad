@@ -1,0 +1,302 @@
+{
+  "weeks": 12,
+  "note": "same generator and method; only the stop mix changes",
+  "districts": {
+    "apartment": {
+      "name": "apartment",
+      "runs": 5,
+      "stops": 240,
+      "baseline_recycling_rate_pct": 76.0,
+      "cleanload_recycling_rate_pct": 74.33,
+      "presort_share_pct": 19.2,
+      "rejected_t": {
+        "baseline": 77.38,
+        "cleanload": 55.94
+      },
+      "rejected_loads": {
+        "baseline": 27.4,
+        "cleanload": 22.2
+      },
+      "delta": {
+        "rejected_t": {
+          "mean": -25.78,
+          "min": -54.96,
+          "max": -0.82
+        },
+        "recycled_t": {
+          "mean": -3.62,
+          "min": -5.46,
+          "max": -1.15
+        },
+        "recycling_rate": {
+          "mean": -1.67,
+          "min": -3.3,
+          "max": 0.22
+        },
+        "hours": {
+          "mean": -26.66,
+          "min": -27.22,
+          "max": -25.9
+        },
+        "km": {
+          "mean": -11.3,
+          "min": -12.84,
+          "max": -9.78
+        },
+        "cost": {
+          "mean": -1.17,
+          "min": -6.8,
+          "max": 4.22
+        },
+        "co2": {
+          "mean": 5.23,
+          "min": -2.45,
+          "max": 12.1
+        },
+        "recycled_t_abs": {
+          "mean": -29.19,
+          "min": -44.11,
+          "max": -9.2
+        }
+      },
+      "positive_recycled_runs": 0,
+      "preset": "apartment",
+      "audits": 2496,
+      "counts": {
+        "apartment": [
+          170,
+          900.0,
+          55.0
+        ],
+        "commercial": [
+          30,
+          240.0,
+          18.0
+        ],
+        "school": [
+          15,
+          400.0,
+          22.0
+        ],
+        "market": [
+          5,
+          500.0,
+          40.0
+        ],
+        "clinic": [
+          20,
+          120.0,
+          8.0
+        ]
+      },
+      "auc": 0.8018,
+      "precision_at_10pct": 0.8548,
+      "threshold_sweep": {
+        "0.70": {
+          "rejected_t_pct": -53.11,
+          "recycled_t_pct": -2.37,
+          "recycling_rate_pp": -0.57
+        },
+        "0.80": {
+          "rejected_t_pct": -32.02,
+          "recycled_t_pct": -3.16,
+          "recycling_rate_pp": -1.27
+        },
+        "0.88": {
+          "rejected_t_pct": 17.39,
+          "recycled_t_pct": -7.1,
+          "recycling_rate_pp": -4.11
+        },
+        "0.92": {
+          "rejected_t_pct": 31.13,
+          "recycled_t_pct": -7.75,
+          "recycling_rate_pp": -4.7
+        }
+      },
+      "no_split_ablation": {
+        "rejected_t_pct": 90.79,
+        "recycled_t_pct": -8.88,
+        "hours_pct": -30.47
+      },
+      "seconds": 7.9
+    },
+    "commercial": {
+      "name": "commercial",
+      "runs": 5,
+      "stops": 240,
+      "baseline_recycling_rate_pct": 53.34,
+      "cleanload_recycling_rate_pct": 72.38,
+      "presort_share_pct": 35.7,
+      "rejected_t": {
+        "baseline": 272.23,
+        "cleanload": 33.4
+      },
+      "rejected_loads": {
+        "baseline": 99.8,
+        "cleanload": 13.0
+      },
+      "delta": {
+        "rejected_t": {
+          "mean": -87.57,
+          "min": -91.52,
+          "max": -79.87
+        },
+        "recycled_t": {
+          "mean": 34.57,
+          "min": 24.76,
+          "max": 39.49
+        },
+        "recycling_rate": {
+          "mean": 19.05,
+          "min": 14.75,
+          "max": 21.13
+        },
+        "hours": {
+          "mean": -21.0,
+          "min": -21.29,
+          "max": -20.45
+        },
+        "km": {
+          "mean": 5.25,
+          "min": 4.47,
+          "max": 6.14
+        },
+        "cost": {
+          "mean": -36.94,
+          "min": -39.69,
+          "max": -30.93
+        },
+        "co2": {
+          "mean": -40.81,
+          "min": -43.92,
+          "max": -33.87
+        },
+        "recycled_t_abs": {
+          "mean": 143.03,
+          "min": 108.2,
+          "max": 159.39
+        }
+      },
+      "positive_recycled_runs": 5,
+      "preset": "commercial",
+      "audits": 2496,
+      "counts": {
+        "apartment": [
+          70,
+          900.0,
+          55.0
+        ],
+        "commercial": [
+          110,
+          240.0,
+          18.0
+        ],
+        "school": [
+          10,
+          400.0,
+          22.0
+        ],
+        "market": [
+          40,
+          500.0,
+          40.0
+        ],
+        "clinic": [
+          10,
+          120.0,
+          8.0
+        ]
+      },
+      "auc": 0.8317,
+      "precision_at_10pct": 0.9355,
+      "threshold_sweep": {
+        "0.70": {
+          "rejected_t_pct": -94.67,
+          "recycled_t_pct": 33.92,
+          "recycling_rate_pp": 18.71
+        },
+        "0.80": {
+          "rejected_t_pct": -86.79,
+          "recycled_t_pct": 33.34,
+          "recycling_rate_pp": 18.52
+        },
+        "0.88": {
+          "rejected_t_pct": -66.51,
+          "recycled_t_pct": 25.45,
+          "recycling_rate_pp": 14.29
+        },
+        "0.92": {
+          "rejected_t_pct": -51.83,
+          "recycled_t_pct": 18.94,
+          "recycling_rate_pp": 10.85
+        }
+      },
+      "no_split_ablation": {
+        "rejected_t_pct": 26.22,
+        "recycled_t_pct": -15.52,
+        "hours_pct": -27.65
+      },
+      "seconds": 8.2
+    },
+    "main": {
+      "name": "main",
+      "runs": 10,
+      "stops": 240,
+      "baseline_recycling_rate_pct": 71.31,
+      "cleanload_recycling_rate_pct": 74.3,
+      "presort_share_pct": 25.7,
+      "rejected_t": {
+        "baseline": 116.88,
+        "cleanload": 36.12
+      },
+      "rejected_loads": {
+        "baseline": 42.2,
+        "cleanload": 13.9
+      },
+      "delta": {
+        "rejected_t": {
+          "mean": -68.95,
+          "min": -80.57,
+          "max": -56.02
+        },
+        "recycled_t": {
+          "mean": 3.1,
+          "min": 0.68,
+          "max": 6.57
+        },
+        "recycling_rate": {
+          "mean": 2.99,
+          "min": 1.47,
+          "max": 5.17
+        },
+        "hours": {
+          "mean": -25.18,
+          "min": -26.09,
+          "max": -23.75
+        },
+        "km": {
+          "mean": -5.05,
+          "min": -6.88,
+          "max": -2.08
+        },
+        "cost": {
+          "mean": -13.19,
+          "min": -17.8,
+          "max": -9.52
+        },
+        "co2": {
+          "mean": -11.19,
+          "min": -17.13,
+          "max": -6.34
+        },
+        "recycled_t_abs": {
+          "mean": 19.67,
+          "min": 4.42,
+          "max": 40.57
+        }
+      },
+      "positive_recycled_runs": 10,
+      "note": "the district behind the README and the Devpost submission"
+    }
+  }
+}
