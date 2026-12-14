@@ -32,6 +32,14 @@ async function init() {
     renderAudits(audits.priority, audits.model);
     document.querySelector('#model-auc').textContent = `model AUC ${audits.model.auc.toFixed(2)}`;
     document.querySelector('#method-auc').textContent = audits.model.auc.toFixed(2);
+    const cal = audits.model.calibration || [];
+    const pick = (bin) => cal.find((c) => c.bin === bin);
+    const top = pick('0.80-0.95'), mid = pick('0.50-0.80'), low = pick('0.00-0.20');
+    if (top && mid && low) {
+      document.querySelector('#calibration').textContent =
+        `Not a black box: on the held-out weeks, ${Math.round(top.observed_rate * 100)}% of the stops scored ${top.bin} did arrive contaminated (n=${top.n}); ` +
+        `${Math.round(mid.observed_rate * 100)}% in ${mid.bin} (n=${mid.n}); ${Math.round(low.observed_rate * 100)}% below 0.20 (n=${low.n}).`;
+    }
     document.querySelector('#recycling-pill').textContent =
       `Recycling rate ${overview.baseline.recycling_rate_pct.toFixed(1)}% → ${overview.cleanload.recycling_rate_pct.toFixed(1)}%`;
     wireToggles();

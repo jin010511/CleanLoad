@@ -69,6 +69,18 @@ def main(base_dir=None) -> dict:
     tr, te = weeks <= TRAIN_UNTIL_WEEK, weeks > TRAIN_UNTIL_WEEK
     model = RiskModel().fit(X[tr], y[tr])
     p = np.array([model.predict_proba(row) for row in X[te]])
+    calibration = []
+    for lo, hi in ((0.0, 0.2), (0.2, 0.5), (0.5, 0.8), (0.8, 0.95), (0.95, 1.01)):
+        sel = (p >= lo) & (p < hi)
+        if sel.sum() == 0:
+            continue
+        calibration.append({
+            "bin": f"{lo:.2f}-{min(hi, 1.0):.2f}",
+            "n": int(sel.sum()),
+            "predicted_mean": round(float(p[sel].mean()), 3),
+            "observed_rate": round(float(y[te][sel].mean()), 3),
+        })
+
     metrics = {
         "train_rows": int(tr.sum()), "test_rows": int(te.sum()),
         "positive_rate": round(float(y.mean()), 4),
@@ -78,6 +90,7 @@ def main(base_dir=None) -> dict:
         "log_loss": round(log_loss(y[te], p), 4),
         "threshold": THRESHOLD,
         "train_until_week": TRAIN_UNTIL_WEEK,
+        "calibration": calibration,
     }
     base = data_dir_for(base_dir)
     model.save(base / "model.json")

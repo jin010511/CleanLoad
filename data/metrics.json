@@ -7,5 +7,37 @@
   "brier": 0.1545,
   "log_loss": 0.4743,
   "threshold": 0.15,
-  "train_until_week": 39
+  "train_until_week": 39,
+  "calibration": [
+    {
+      "bin": "0.00-0.20",
+      "n": 309,
+      "predicted_mean": 0.124,
+      "observed_rate": 0.146
+    },
+    {
+      "bin": "0.20-0.50",
+      "n": 167,
+      "predicted_mean": 0.32,
+      "observed_rate": 0.389
+    },
+    {
+      "bin": "0.50-0.80",
+      "n": 95,
+      "predicted_mean": 0.643,
+      "observed_rate": 0.695
+    },
+    {
+      "bin": "0.80-0.95",
+      "n": 35,
+      "predicted_mean": 0.877,
+      "observed_rate": 1.0
+    },
+    {
+      "bin": "0.95-1.00",
+      "n": 18,
+      "predicted_mean": 0.973,
+      "observed_rate": 0.944
+    }
+  ]
 }

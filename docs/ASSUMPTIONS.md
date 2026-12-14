@@ -56,6 +56,23 @@ measures something different, change it here and re-run — the result moves.
 | Precision @ top 10% | 0.984 |
 | Brier / log-loss | 0.155 / 0.474 |
 
+### Is the score calibrated, or just ranked?
+
+A score an officer is asked to act on has to mean something, not only sort stops. On the held-out
+weeks (39–52), by predicted-risk band (`data/metrics.json` → `calibration`):
+
+| Predicted band | Stops | Mean predicted | Actually contaminated |
+|---|---:|---:|---:|
+| 0.00–0.20 | 309 | 0.124 | 14.6% |
+| 0.20–0.50 | 167 | 0.320 | 38.9% |
+| 0.50–0.80 | 95 | 0.643 | 69.5% |
+| 0.80–0.95 | 35 | 0.877 | 100% |
+| 0.95–1.00 | 18 | 0.973 | 94.4% |
+
+The bands are ordered and the low bands are close to their forecast; the model is mildly
+conservative between 0.2 and 0.8. The dashboard prints the top and bottom band so a dispatcher can
+see what a score has meant so far.
+
 ## 5. Sensitivity
 
 Risk threshold = the predicted contamination above which a stop leaves the clean load.

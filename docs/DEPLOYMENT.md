@@ -107,6 +107,7 @@ retrain (under a second).
 | Integration | ~1 day with the dispatch vendor for the CSV import |
 | Drivers | 2 minutes per stop for the 3-tap audit, inside the existing stop time |
 | Recurring | weekly retrain (seconds), threshold review each quarter |
+| Saving (simulated district, 12 weeks) | **₩5.72M** — ₩6,447 per collected tonne, ₩238 per resident per quarter |
 
 What it changes on the street: which stops travel together, and which load tips at the pre-sort
 line instead of the MRF. No new bins, no new trucks, no new staff.

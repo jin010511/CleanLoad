@@ -108,7 +108,11 @@ pre-sort. Pushing the risk threshold too high throws that away; a sweep is in
 [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md#sensitivity).
 
 Per district per quarter that is **~20 t more recyclables actually recycled and ~80 t less
-turned away at the gate**, with a quarter of the driver hours saved. The district is sized like
+turned away at the gate**, with a quarter of the driver hours saved.
+In money, for this district (~24,000 residents): **₩5.72M less per 12 weeks** — about
+₩6,400 per collected tonne, or ₩1,000 per resident per year — with no new bins, trucks or staff.
+The software cost is an analyst-week to import the log and a day of dispatch integration
+(`docs/DEPLOYMENT.md` §6). The district is sized like
 a Korean pilot district (~24,000 residents); replicating it is a claim for a pilot, not a
 result of this repository.
 
