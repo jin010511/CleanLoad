@@ -12,8 +12,6 @@ let PLAN = null;
 let showClean = true;
 let showDirty = true;
 
-init();
-
 async function init() {
   try {
     const embedded = window.__CLEANLOAD__;
@@ -298,3 +296,8 @@ function wireToggles() {
     drawMap();
   });
 }
+
+/* Run last: the map's projection constants are declared above this line, and the embedded
+   payload path has no await before the first draw, so init() must come after every
+   top-level declaration. */
+init();
