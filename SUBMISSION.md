@@ -76,7 +76,7 @@ Python and NumPy throughout, no build step on the front end.
   with seasonality and noise, per-load contamination and facility decisions, weighbridge-style
   tonnage, cost and CO₂.
 - **Dashboard** — Flask + JSON API + vanilla JS canvas map, 5 endpoints.
-- **Tests** — 34 pytest tests: every stop served exactly once, capacity never exceeded,
+- **Tests** — 39 pytest tests: every stop served exactly once, capacity never exceeded,
   determinism, model quality on held-out weeks, API contract, and an accounting identity that
   ties every kilogram back to the simulation. CI runs them on Python 3.11 and 3.12.
 

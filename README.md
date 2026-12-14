@@ -34,7 +34,7 @@ python -m cleanload.cli simulate   # 12-week A/B against today's practice
 python -m cleanload.cli serve      # dashboard on http://localhost:5000
 ```
 
-Tests (34, no network, ~4 s; the demo video was recorded with 27):
+Tests (39, no network, ~4 s; the demo video was recorded with 27):
 
 ```bash
 python -m pytest -q
@@ -173,7 +173,7 @@ tools/
 web/                 dashboard (vanilla JS + canvas, no build step)
 data/                stops, audits, model, metrics, results, sensitivity
 docs/                assumptions, robustness, deployment/data contract, pilot protocol, demo script
-tests/               34 tests: routing feasibility, model quality, API, accounting, CSV exports
+tests/               39 tests: routing feasibility, model quality, API, accounting, CSV exports
 ```
 
 API: `GET /api/overview`, `GET /api/plan`, `GET /api/audits`, `GET /api/stops`, `GET /healthz`,
